@@ -6,4 +6,18 @@ While this is a recently released project there have been lots of changes to it 
 
 # Environment 
 
-Here 
+The initial release of Boltz-1 made some assumptions about what kind of GPU you might need to experience success with the software. I tried running the examples on enterprise1 and the runs immediately failed. In communicating with the Boltz team they suggested using a GPU with at least 24 GiB though my runs still failed. I then used an AWS instance which had a GPU with 48GiB of GPU RAM. 
+
+The team decided to implement a chunking mechanism which allows one to run examples on less equipped GPUs. I did pull in the new version on enterprise1 and they still failed but rather than troubleshoot that I then decided to focus on the larger memory GPUs.
+
+To this end, I selected a g6e.2xlarge AWS instance which has an NVIDIA L40S with 48 GiB of memory. I experienced few problems on this setup except when running examples with long amino acid strings. 
+
+# Goals
+
+One of the main goals of Boltz-1 as well as Alphafold and Chai-1 is to predict a structure given a sequence. Obviously, if this works well then it's quite an innovation. Even better is the idea that one can accomplish this prediction without needing to first align a query sequence to other sequences. I can say that this is a mixed bag in terms of performance. So what happens is you give it one or more sequences in a .fasta file (or a .YAML file for more flexibility) and run a prediction on it.
+
+By default no effort is made to perform any alignment. Once the run is complete it will create a results folder (whose name you can influence at run time) that will contain a prediction folder among other things. There will be a .cif (or a PDB if you specify that output type) as well as a confidence file that presents key metrics. These will tell you how well you did.
+
+
+
+
