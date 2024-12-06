@@ -155,4 +155,8 @@ $ cat boltz_results_prot/predictions/prot/confidence_prot_model_0.json
 }
 ```
 
-You can tell from this prediction that the confidence is okay but not necessarily great. Still, the next step would be to compare the output structure file "prot_model_0.pdb" against a known structure to see how well it might align. To that end let's look at a control case by using a known protein called 7wj3
+You can tell from this prediction that the confidence is okay but not necessarily great. Still, the next step would be to compare the output structure file "prot_model_0.pdb" against a known structure to see how well it might align. To that end let's look at a control case by using a known protein called [7wj3](https://www.rcsb.org/structure/
+
+![screenshot_799](https://github.com/user-attachments/assets/197e06f0-9f55-4255-8c5e-6c663aea2781)
+7WJ3) 
+
