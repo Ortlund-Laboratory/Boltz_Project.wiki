@@ -234,4 +234,12 @@ $ cat confidence_7wj3_model_0.json
 }
 ```
 
-The next step would be to align the known 7wj3 structure to the predicted structure and look at the RMSD value. The 
+The next step would be to align the known 7wj3 structure to the predicted structure and look at the RMSD value. The predicted structure will be called **confidence_7wj3_model_0.json** and it will be in the prediction folder along with the above confidence json file. You can use something like PyMol to load the two structures and align them which is what I have done here. The computed RMSD is quite impressive. 
+
+```
+Executive: RMSD =    1.261 (2727 to 2727 atoms)
+```
+
+
+![7wj3_and_7wj3_model](https://github.com/user-attachments/assets/0c5118d2-1ddd-41a0-b87a-e59da3eaa045)
+
