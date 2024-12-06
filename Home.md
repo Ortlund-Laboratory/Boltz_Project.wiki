@@ -21,7 +21,7 @@ By default no effort is made to perform any alignment. Once the run is complete 
 
 # Getting Started
 
-The default github project provides a number of examples which you can run to verify the installation. Note that you can refer to the [installation instructions](https://github.com/jwohlwend/boltz). It involves setting up a conda environment using Python 3.9 after which you can activate it and then do the installation via pip. Here is an example of how to do that. Note that you can install Boltz-1 on a non-GPU machine. It will run on a CPU but I didn't bother testing that.
+The default github project provides a number of examples which you can run to verify the installation. Note that you can refer to the [installation instructions](https://github.com/jwohlwend/boltz). It involves setting up a conda environment using Python 3.9 after which you can activate it and then do the installation via pip. Here is an example of how to do that. Note that you can install Boltz-1 on a non-GPU machine. It will run on a CPU but I didn't bother testing that since it is likely to be comparatively very slow. I suppose if your sequence isn't very long then it might not be.
 
 
 ```
