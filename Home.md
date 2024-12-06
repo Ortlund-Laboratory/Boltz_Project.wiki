@@ -193,7 +193,7 @@ To that end let's look at a control case by using a known protein called [7wj3](
 
 ![screenshot_799](https://github.com/user-attachments/assets/197e06f0-9f55-4255-8c5e-6c663aea2781)
 
-The sequence for this protein has a few supporting sequences which can be found on the above PDB link. There is also a reference structure we can use to determine if the predicted structure is any good. We'll need to adjust the headers for the sequences.
+The sequence for this protein has a few supporting sequences which can be found [here](https://www.rcsb.org/structure/7WJ3). There is also a [reference PDB structure file](https://files.rcsb.org/view/7WJ3.pdb) we can use to determine if the predicted structure is any good. We'll need to adjust the headers for the sequences.
 
 ```
 >7WJ3_1|Chain A|MHC class I protein|Homo sapiens (9606)
@@ -225,7 +225,13 @@ Kick off the prediction
 boltz predict examples/7wj3.fasta --output_format="pdb" --use_msa_server
 ```
 
-And after it finishes, please check out the resulting confidence scores which is named **confidence_7wj3_model_0.json** by convention. Note that it embeds the name of the fasta file. We see that we have a very high confidence result using all important metrics.
+And after it finishes, please check out the resulting confidence scores which are in a file named 
+
+```
+boltz_results_7wj3_oneseq/predictions/7wj3_oneseq/confidence_7wj3_oneseq_model_0.json
+```
+
+Note that by convention the botlz results file will embed the name of the fasta file. If we look at the confidence file we see that we have a very high confidence result.
 
 ```
 $ cat confidence_7wj3_model_0.json
@@ -264,18 +270,23 @@ $ cat confidence_7wj3_model_0.json
 }
 ```
 
-The next step would be to align the known 7wj3 structure to the predicted structure and look at the RMSD value. The predicted structure will be called **confidence_7wj3_model_0.json** and it will be in the prediction folder along with the above confidence json file. You can use something like PyMol to load the two structures and align them which is what I have done here. 
+The next step would be to align the [known 7wj3 PDB structure file](https://files.rcsb.org/view/7WJ3.pdb) to the predicted structure and look at the RMSD value. The predicted structure will be located at:
 
-The computed RMSD is quite impressive. There should be little surprise here since we used all the sequences associated with the 7wj3 protein. A better test might be to use only one of those sequences to better mimic the protein design process. But this example serves as a conformation that Boltz did a good job here both in terms of confidence metrics and the RMSD. 
+```
+boltz_results_7wj3_oneseq/predictions/7wj3_oneseq/7wj3_oneseq_model_0.pdb
+```
 
-Note that this is not always the case. Sometimes the confidence can be average at best but with a good RMSD - or vice versa.
+You can use something like PyMol to load the two structures and align them which is what I have done here. The computed RMSD is quite impressive. There should be little surprise here since we used all the sequences associated with the 7wj3 protein. 
 
 ```
 Executive: RMSD =    1.261 (2727 to 2727 atoms)
 ```
 
+Note that this is not always the case. Sometimes the confidence can be average at best but with a good RMSD - or vice versa.
 
 ![7wj3_and_7wj3_model](https://github.com/user-attachments/assets/0c5118d2-1ddd-41a0-b87a-e59da3eaa045)
+
+A better test might be to use only one of those sequences to better mimic the protein design process. But this example serves as a conformation that Boltz did a good job here both in terms of confidence metrics and the RMSD. 
 
 
 # Single Sequence Mode - 7wj3
@@ -315,7 +326,7 @@ PyMOL>align 7wj3, 7wj3_oneseq_model_0
  Executive: RMSD =    1.148 (1931 to 1931 atoms)
 ```
 
-The resulting confidence estimates are lower but still remain solid
+The resulting confidence estimates are lower but still remain solid (0.92 vs 0.97 from before).
 
 ```
 cat confidence_7wj3_oneseq_model_0.json 
@@ -340,7 +351,9 @@ cat confidence_7wj3_oneseq_model_0.json
 }                            
 ```
 
-Another question relates to what a prediction might look like if you do not provide an alignment or choose to use the **--use_msa_alignment** option. One would generally expect this to be lower. To do this we'll also have to use the .yaml format of the sequence which though slightly more complicated provides more flexibility. I have created a file called **7wj3_oneseq_no_msa.yaml** with the following contents:
+Another question relates to what a prediction might look like if you do not provide an alignment or do NOT choose to use the **--use_msa_alignment** option? 
+
+One would generally expect the metrics to be lower. To do this we'll also have to use the .yaml format of the sequence which though slightly more complicated provides more flexibility. I have created a file called **7wj3_oneseq_no_msa.yaml** with the following contents:
 
 ```
 more 7wj3_oneseq_no_msa.yaml 
@@ -360,7 +373,8 @@ $ boltz predict examples/7wj3_oneseq_no_msa.yaml --output_format="pdb"
 Checking input data.
 Running predictions for 1 structure
 Processing input data.
-  0%|                                                                          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+  0%| | 0/1 [00:00<?, ?it/s]
+Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
 100%|██████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 21.72it/s]
 GPU available: False, used: False
 TPU available: False, using: 0 TPU cores
@@ -374,7 +388,7 @@ Predicting DataLoader 0: 100%|████████████████�
 Let's see the confidence scores and RMSD:
 
 ```
-onfidence_7wj3_oneseq_no_msa_model_0.json 
+$ cat confidence_7wj3_oneseq_no_msa_model_0.json 
 {
     "confidence_score": 0.8251129388809204,
     "ptm": 0.6068431735038757,
@@ -396,7 +410,7 @@ onfidence_7wj3_oneseq_no_msa_model_0.json
 }
 ```
 
-That's not too bad. What about RMSD?
+That's not too bad for not using an alignment. It went down to .85 from .92. What about RMSD?
 
 ```
 align 7wj3, 7wj3_oneseq_no_msa_model_0
@@ -413,8 +427,6 @@ align 7wj3, 7wj3_oneseq_no_msa_model_0
  Executive: RMSD =    3.958 (1746 to 1746 atoms)
 ```
 ![screenshot_800](https://github.com/user-attachments/assets/7c390a0a-7a50-4f93-b799-fc62e3b4e79a)
-
-
 
 
 # Hap Proteins
