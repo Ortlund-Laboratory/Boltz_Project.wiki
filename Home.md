@@ -248,13 +248,77 @@ Executive: RMSD =    1.261 (2727 to 2727 atoms)
 ![7wj3_and_7wj3_model](https://github.com/user-attachments/assets/0c5118d2-1ddd-41a0-b87a-e59da3eaa045)
 
 
+# Single Sequence Mode - 7wj3
+
+So what happens if we use only the first sequence in the 7wj3 protein? Will the resulting predicted structure still be 
+confidently predicted? Will the resulting predicted structure align well with the known reference structure. To test this I created
+a new file called 7wj3_oneseq.fasta with just the first sequence. 
+
+```
+$ cat 7wj3_oneseq.fasta 
+
+>A|protein
+AGSHSMRYFSTSVSRPGRGEPRFIAVGYVDDTQFVRFDSDAASPRGEPRAPWVEQEGPEYWDRETQKYKRQAQTDRVSLRNLRGYYNQSEAGSHTLQWMFGCDLGPDGRLLRGYDQSAYDGKDYIALNEDLRSWTAADTAAQITQRKWEAAREAEQRRAYLEGTCVEWLRRYLENGKETLQRAEHPKTHVTHHPVSDHEATLRCWALGFYPAEITLTWQWDGEDQTQDTELVETRPAGDGTFQKWAAVVVPSGEEQRYTCHVQHEGLPEPLTLRWEP
+```
+
+Then I ran the prediction
+
+```
+$ boltz predict examples/7wj3_oneseq.fasta --output_format="pdb" --use_msa_server
+
+```
+
+The resulting Pymol alignment produces a RMSD of 1.148
+
+```
+PyMOL>align 7wj3, 7wj3_oneseq_model_0
+ Match: read scoring matrix.
+ Match: assigning 625 x 277 pairwise scores.
+ MatchAlign: aligning residues (625 vs 277)...
+ MatchAlign: score 1515.000
+ ExecutiveAlign: 2251 atoms aligned.
+ ExecutiveRMS: 88 atoms rejected during cycle 1 (RMSD=1.77).
+ ExecutiveRMS: 75 atoms rejected during cycle 2 (RMSD=1.43).
+ ExecutiveRMS: 59 atoms rejected during cycle 3 (RMSD=1.33).
+ ExecutiveRMS: 46 atoms rejected during cycle 4 (RMSD=1.26).
+ ExecutiveRMS: 52 atoms rejected during cycle 5 (RMSD=1.21).
+ Executive: RMSD =    1.148 (1931 to 1931 atoms)
+```
+
+The resulting confidence estimates are lower but still remain solid
+
+```
+cat confidence_7wj3_oneseq_model_0.json 
+{
+    "confidence_score": 0.9178860783576965,
+    "ptm": 0.7670555114746094,
+    "iptm": 0.0,
+    "ligand_iptm": 0.0,
+    "protein_iptm": 0.0,
+    "complex_plddt": 0.9555937051773071,
+    "complex_iplddt": 0.0,
+    "complex_pde": 0.34046047925949097,
+    "complex_ipde": 0.0,
+    "chains_ptm": {
+        "0": 0.7670555114746094
+    },
+    "pair_chains_iptm": {
+        "0": {
+            "0": 0.7670555114746094
+        }
+    }
+}                            
+```
+
+Another question relates to what a prediction might look like if you do not provide an alignment or choose to use the **--use_msa_alignment** option. One would generally expect this to be lower. To do this we'll also have to use the .yaml format of the sequence which though slightly more complicated provides more flexibility.
+
+
+
+
 # Hap Proteins
 
 In progress. These are the Fab9_H1 and Fab20_H5 proteins I got from the Ortlund lab
 
-# Single Sequence Mode
-
-In progress. This is the scenario where you have a single amino acid sequence and want to predict possible structure for it
 
 # Partial Alignments
 
