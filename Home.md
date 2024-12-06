@@ -205,9 +205,9 @@ GAAL
 
 ```
 
-Make the following changes. Call the file something like 7wj3.fasta and put it into the examples folder. Notice that unlike the previous example there are no indicators to an alignment file which will cause trouble because Boltz, without using a different format, wants a reference alignment. 
+Make the following changes. Call the file something like *7wj3.fasta* and put it into the examples folder. Notice that unlike the previous example there are no pointers to an alignment file which will cause trouble because Boltz, without using a different format, wants a reference alignment. 
 
-It will bug you to use the **--use_msa_server** option that will conveniently use the online **mmseqs2** server to do alignments after which it will store them (one for each sequence) in .a3m files for use by Boltz. Very nice. Now if we wanted to do the prediction without any alignment files we could but that's to be considered later. 
+When you try to make a prediction using this file, it will bug you to use the **--use_msa_server** option that will conveniently use the online **mmseqs2** server to do alignments after which it will store them (one for each sequence) in .a3m files for use by Boltz. Very nice. Now if we wanted to do the prediction without any alignment files we could but that's to be considered later. 
 
 ```
 >A|protein
