@@ -12,11 +12,13 @@ The team decided to implement a chunking mechanism which allows one to run examp
 
 For a test environment I selected a g6e.2xlarge AWS instance running Ubuntu which has an NVIDIA L40S with 48 GiB of memory. I experienced few problems on this setup except when running examples with long amino acid strings. This is a problem with any deep learning based approach to structure prediction so it is not unique to Boltz-1.
 
+Technically Boltz-1 can run on a CPU though it will likely be quite slow by comparison to running on a GPU.
+
 # Goals
 
 A main goal of Boltz-1 (and Alphafold and Chai-1) is, given a sequence(s), to predict a structure. Obviously, if this works well then it's quite an innovation. Even better is the idea that one can accomplish this prediction without needing to first align a query sequence to other sequences. That said, using alignments as part of the prediction will likely give a better result than if not using them.
 
-The way Boltz-1 handles input sequences is to accept a form of FASTA files in which the header line can refer to a local alignment file in the boltz folder. This means of course that someone took the trouble of getting the alignment and converted over to a .a3m file type. 
+The way Boltz-1 handles input sequences is to accept a form of FASTA files in which the header line can refer to a protein identifier and a pointer to a local alignment file in the boltz folder. This means of course that someone took the trouble of getting the alignment and converted over to a .a3m file type. 
 
 They have also introduced a nice option called **--use_msa_server** that looks at the input sequences, aligns them using a **mmseqs2** web server, and returns a result usable by Boltz-1. The botoom line is that if an alignment is available it will be used.
 
@@ -24,7 +26,9 @@ Once the run is complete it will create a results folder (whose name you can inf
 
 # Getting Started
 
-The default github project provides a number of examples which you can run to verify the installation. Note that you can refer to the [installation instructions](https://github.com/jwohlwend/boltz). It involves setting up a conda environment using Python 3.9 after which you can activate it and then do the installation via pip. Here is an example of how to do that. Note that you can install Boltz-1 on a non-GPU machine. It will run on a CPU but I didn't bother testing that since it is likely to be comparatively very slow. I suppose if your sequence isn't very long then it might not be.
+The default Boltz github project repo provides a number of examples which you can run to verify the installation. Note that you can refer to the [installation instructions](https://github.com/jwohlwend/boltz). It involves setting up a conda environment using Python 3.9 after which you can activate it and then do the installation via pip. 
+
+Here is an example of how to do that. Note that you can install Boltz-1 on a non-GPU machine. It will run on a CPU but I didn't bother testing that since it is likely to be comparatively very slow. I suppose if your sequence isn't very long then it might not be.
 
 
 ```
@@ -123,13 +127,15 @@ README.md	examples	scripts		tests
 Let's pick some examples to run. Let's look at one of the files in the examples folder:
 
 ```
-$cat examples/prot.fasta
+$ cat examples/prot.fasta
 
 >A|protein|./examples/msa/seq2.a3m
 QLEDSEVEAVAKGLEEMYANGVTEDNFKNYVKNNFAQQEISSVEEELNVNISDSCVANKIKDEFFAMISISAIVKAAQKKAWKELAVTVLRFAKANGLKTNAIIVAGQLALWAVQCG%              
 ```
 
-Aha! So we see that this looks very much like a typical FASTA file though in reality it isn't. Notice that the nomenclature here starts with a single letter though as far as I know, a more descriptive label could be used. The rest of the first line has a field separator "|". Note that there is a specifier for the location of an alignment file in the a3m format. In my view this is a hint that you should probably be using alignments. More on this later. Let's just run the example. 
+Aha! So we see that this looks very much like a typical FASTA file. Notice that the nomenclature here starts with a single letter though as far as I know, a more descriptive label could be used. 
+
+The rest of the first line has a field separator "|". Note that there is a specifier for the location of an alignment file in the a3m format. In my view this is a hint that you should probably be using alignments. More on this later. Let's just run the example. 
 
 ```
 $ boltz predict examples/prot.fasta --output_format="pdb"
