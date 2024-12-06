@@ -310,8 +310,28 @@ cat confidence_7wj3_oneseq_model_0.json
 }                            
 ```
 
-Another question relates to what a prediction might look like if you do not provide an alignment or choose to use the **--use_msa_alignment** option. One would generally expect this to be lower. To do this we'll also have to use the .yaml format of the sequence which though slightly more complicated provides more flexibility.
+Another question relates to what a prediction might look like if you do not provide an alignment or choose to use the **--use_msa_alignment** option. One would generally expect this to be lower. To do this we'll also have to use the .yaml format of the sequence which though slightly more complicated provides more flexibility. I have created a file called **7wj3_oneseq_no_msa.yaml** with the following contents:
 
+```
+more 7wj3_oneseq_no_msa.yaml 
+version: 1  # Optional, defaults to 1
+sequences:
+  - protein:
+      id: A
+      sequence: AGSHSMRYFSTSVSRPGRGEPRFIAVGYVDDTQFVRFDSDAASPRGEPRAPWVEQEGPEYWDRETQKYKRQAQTDRVSLRNLRGYYNQSEAGSHTLQWMFGCDLGPDGRLLRGYDQSAYDGKDYIALNEDLRSWTAADTAAQITQRKWEAAREAEQRRAYLEGTCVEWLRRYLENGKETLQRAEHPKTHVTHHPVSDHEATLRCWALGFYPAEITLTWQWDGEDQTQDTELVETRPAGDGTFQKWAAVVVPSGEEQRYTCHVQHEGLPEPLTLRWEP 
+      msa: empty
+```
+
+Let's use this to make a prediction. Right from the beginning we get a message to expect a suboptimal result.
+
+```
+$ boltz predict examples/7wj3_oneseq_no_msa.yaml --output_format="pdb"
+Checking input data.
+Running predictions for 1 structure
+Processing input data.
+  0%| | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|█████████████████████████████████████████████████████
+```
 
 
 
