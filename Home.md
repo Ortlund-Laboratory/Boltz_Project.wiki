@@ -248,5 +248,10 @@ Executive: RMSD =    1.261 (2727 to 2727 atoms)
 ![7wj3_and_7wj3_model](https://github.com/user-attachments/assets/0c5118d2-1ddd-41a0-b87a-e59da3eaa045)
 
 
-## Hap Proteins
+# Hap Proteins
 
+# Single Sequence Mode
+
+# Partial Alignments
+
+# Doing your own aligments locally
