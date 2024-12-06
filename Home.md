@@ -195,7 +195,7 @@ Kick off the prediction
 boltz predict examples/7wj3.fasta --output_format="pdb" --use_msa_server
 ```
 
-And after it finishes, please check out the resulting confidence scores which is named **confidence_7wj3_model_0.json** by convention. Note that it embeds the name of the fasta file.
+And after it finishes, please check out the resulting confidence scores which is named **confidence_7wj3_model_0.json** by convention. Note that it embeds the name of the fasta file. We see that we have a very high confidence result using all important metrics.
 
 ```
 $ cat confidence_7wj3_model_0.json
@@ -233,3 +233,5 @@ $ cat confidence_7wj3_model_0.json
     }
 }
 ```
+
+The next step would be to align the known 7wj3 structure to the predicted structure and look at the RMSD value. The 
