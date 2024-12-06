@@ -233,8 +233,3 @@ $ cat confidence_7wj3_model_0.json
     }
 }
 ```
-
-You can use the "pretty print" script in the repo to print this out more friendly.
-
-```
-```
