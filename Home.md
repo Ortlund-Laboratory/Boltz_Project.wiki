@@ -19,5 +19,6 @@ One of the main goals of Boltz-1 as well as Alphafold and Chai-1 is to predict a
 By default no effort is made to perform any alignment. Once the run is complete it will create a results folder (whose name you can influence at run time) that will contain a prediction folder among other things. There will be a .cif (or a PDB if you specify that output type) as well as a confidence file that presents key metrics. These will tell you how well you did.
 
 
+# Control Case
 
-
+The default github project provides a number of examples which you can run to verify the installation. Note that you can refer to the [installation instructions](https://github.com/jwohlwend/boltz). 
