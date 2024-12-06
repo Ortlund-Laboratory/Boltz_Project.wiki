@@ -89,3 +89,18 @@ $ ls
 LICENSE		docs		pyproject.toml	src
 README.md	examples	scripts		tests
 ```
+
+Let's pick some examples to run. Let's look at one of the files in the examples folder:
+
+```
+$cat examples/prot.fasta
+
+>A|protein|./examples/msa/seq2.a3m
+QLEDSEVEAVAKGLEEMYANGVTEDNFKNYVKNNFAQQEISSVEEELNVNISDSCVANKIKDEFFAMISISAIVKAAQKKAWKELAVTVLRFAKANGLKTNAIIVAGQLALWAVQCG%              
+```
+
+Aha! So we see that this looks very much like a typical FASTA file though in reality it isn't. Notice that the nomenclature here starts with a single letter though as far as I know, a more descriptive label could be used. The rest of the first line has a field separator "|". Note that there is a specifier for the location of an alignment file in the a3m format. In my view this is a hint that you should probably be using alignments. More on this later. Let's just run the example though
+
+```
+
+```
