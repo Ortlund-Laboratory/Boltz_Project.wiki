@@ -177,9 +177,7 @@ GAAL
 
 Make the following changes. Call the file something like 7wj3.fasta and put it into the examples folder. Notice that unlike the previous example there are no indicators to an alignment file which will cause trouble because Boltz, without using a different format, wants a reference alignment. 
 
-It will bug you to use the **--use_msa_server** option that will conveniently use the online **mmseqs2** to do alignments with all the sequences after which it will store them in .a3m files for use by Boltz. Very nice.
-
-Now if we wanted to do the prediction without any alignment files we could but that's to be considered later. 
+It will bug you to use the **--use_msa_server** option that will conveniently use the online **mmseqs2** server to do alignments after which it will store them (one for each sequence) in .a3m files for use by Boltz. Very nice. Now if we wanted to do the prediction without any alignment files we could but that's to be considered later. 
 
 ```
 >A|protein
@@ -190,4 +188,53 @@ AIQRTPKIQVYSRHPAENGKSNFLNCYVSGFHPSDIEVDLLKNGERIEKVEHSDLSFSKDWSFYLLYYTEFTPTEKDEYA
 GAAL
 ```
 
+Kick off the prediction
 
+
+```
+boltz predict examples/7wj3.fasta --output_format="pdb" --use_msa_server
+```
+
+And after it finishes, please check out the resulting confidence scores which is named **confidence_7wj3_model_0.json** by convention. Note that it embeds the name of the fasta file.
+
+```
+$ cat confidence_7wj3_model_0.json
+{
+    "confidence_score": 0.9708291292190552,
+    "ptm": 0.9685191512107849,
+    "iptm": 0.9710959792137146,
+    "ligand_iptm": 0.0,
+    "protein_iptm": 0.9710959792137146,
+    "complex_plddt": 0.9707623720169067,
+    "complex_iplddt": 0.9668031930923462,
+    "complex_pde": 0.2885251045227051,
+    "complex_ipde": 0.5972462296485901,
+    "chains_ptm": {
+        "0": 0.9647408723831177,
+        "1": 0.9896025061607361,
+        "2": 0.9732969403266907
+    },
+    "pair_chains_iptm": {
+        "0": {
+            "0": 0.9647408723831177,
+            "1": 0.9643089771270752,
+            "2": 0.7100814580917358
+        },
+        "1": {
+            "0": 0.9753797054290771,
+            "1": 0.9896025061607361,
+            "2": 0.649968683719635
+        },
+        "2": {
+            "0": 0.9237735867500305,
+            "1": 0.898132860660553,
+            "2": 0.9732969403266907
+        }
+    }
+}
+```
+
+You can use the "pretty print" script in the repo to print this out more friendly.
+
+```
+```
