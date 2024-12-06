@@ -326,12 +326,64 @@ Let's use this to make a prediction. Right from the beginning we get a message t
 
 ```
 $ boltz predict examples/7wj3_oneseq_no_msa.yaml --output_format="pdb"
+
 Checking input data.
 Running predictions for 1 structure
 Processing input data.
-  0%| | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
-100%|█████████████████████████████████████████████████████
+  0%|                                                                          | 0/1 [00:00<?, ?it/s]Found explicit empty MSA for some proteins, will run these in single sequence mode. Keep in mind that the model predictions will be suboptimal without an MSA.
+100%|██████████████████████████████████████████████████████████████████| 1/1 [00:00<00:00, 21.72it/s]
+GPU available: False, used: False
+TPU available: False, using: 0 TPU cores
+HPU available: False, using: 0 HPUs
+/Users/tico/opt/anaconda3/envs/boltz/lib/python3.9/site-packages/pytorch_lightning/trainer/connectors/logger_connector/logger_connector.py:75: Starting from v1.9.0, `tensorboardX` has been removed as a dependency of the `pytorch_lightning` package, due to potential conflicts with other packages in the ML ecosystem. For this reason, `logger=True` will use `CSVLogger` as the default logger, unless the `tensorboard` or `tensorboardX` packages are found. Please `pip install lightning[extra]` or one of them to enable TensorBoard support by default
+/Users/tico/opt/anaconda3/envs/boltz/lib/python3.9/site-packages/pytorch_lightning/trainer/connectors/data_connector.py:419: Consider setting `persistent_workers=True` in 'predict_dataloader' to speed up the dataloader worker initialization.
+Predicting DataLoader 0: 100%|█████████████████████████████████████████| 1/1 [06:10<00:00,  0.00it/s]Number of failed examples: 0
+Predicting DataLoader 0: 100%|█████████████████████████████████████████| 1/1 [06:10<00:00,  0.00it/s]
 ```
+
+Let's see the confidence scores and RMSD:
+
+```
+onfidence_7wj3_oneseq_no_msa_model_0.json 
+{
+    "confidence_score": 0.8251129388809204,
+    "ptm": 0.6068431735038757,
+    "iptm": 0.0,
+    "ligand_iptm": 0.0,
+    "protein_iptm": 0.0,
+    "complex_plddt": 0.8796803951263428,
+    "complex_iplddt": 0.0,
+    "complex_pde": 0.7393447756767273,
+    "complex_ipde": 0.0,
+    "chains_ptm": {
+        "0": 0.6068431735038757
+    },
+    "pair_chains_iptm": {
+        "0": {
+            "0": 0.6068431735038757
+        }
+    }
+}
+```
+
+That's not too bad. What about RMSD?
+
+```
+align 7wj3, 7wj3_oneseq_no_msa_model_0
+ Match: read scoring matrix.
+ Match: assigning 625 x 277 pairwise scores.
+ MatchAlign: aligning residues (625 vs 277)...
+ MatchAlign: score 1515.000
+ ExecutiveAlign: 2251 atoms aligned.
+ ExecutiveRMS: 76 atoms rejected during cycle 1 (RMSD=7.42).
+ ExecutiveRMS: 95 atoms rejected during cycle 2 (RMSD=6.85).
+ ExecutiveRMS: 98 atoms rejected during cycle 3 (RMSD=6.24).
+ ExecutiveRMS: 110 atoms rejected during cycle 4 (RMSD=5.61).
+ ExecutiveRMS: 126 atoms rejected during cycle 5 (RMSD=4.87).
+ Executive: RMSD =    3.958 (1746 to 1746 atoms)
+```
+![screenshot_800](https://github.com/user-attachments/assets/7c390a0a-7a50-4f93-b799-fc62e3b4e79a)
+
 
 
 
