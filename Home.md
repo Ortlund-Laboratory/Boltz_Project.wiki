@@ -26,15 +26,66 @@ The default github project provides a number of examples which you can run to ve
 
 ```
 # Create a conda environment
+
 $ conda create --name boltz python=3.9
 $ conda activate boltz
 
 # Get the software
+
 $ git clone https://github.com/jwohlwend/boltz.git
 $ cd boltz; pip install -e .
 
-$ boltz predict examples/ligand.fasta
+# See the various options
+
+$ boltz predict --help
+
+Usage: boltz predict [OPTIONS] DATA
+
+  Run predictions with Boltz-1.
+
+Options:
+  --out_dir PATH               The path where to save the predictions.
+  --cache PATH                 The directory where to download the data and
+                               model. Default is ~/.boltz.
+  --checkpoint PATH            An optional checkpoint, will use the provided
+                               Boltz-1 model by default.
+  --devices INTEGER            The number of devices to use for prediction.
+                               Default is 1.
+  --accelerator [gpu|cpu|tpu]  The accelerator to use for prediction. Default
+                               is gpu.
+  --recycling_steps INTEGER    The number of recycling steps to use for
+                               prediction. Default is 3.
+  --sampling_steps INTEGER     The number of sampling steps to use for
+                               prediction. Default is 200.
+  --diffusion_samples INTEGER  The number of diffusion samples to use for
+                               prediction. Default is 1.
+  --write_full_pae             Whether to dump the pae into a npz file.
+                               Default is True.
+  --write_full_pde             Whether to dump the pde into a npz file.
+                               Default is False.
+  --output_format [pdb|mmcif]  The output format to use for the predictions.
+                               Default is mmcif.
+  --num_workers INTEGER        The number of dataloader workers to use for
+                               prediction. Default is 2.
+  --override                   Whether to override existing found predictions.
+                               Default is False.
+  --seed INTEGER               Seed to use for random number generator.
+                               Default is None (no seeding).
+  --use_msa_server             Whether to use the MMSeqs2 server for MSA
+                               generation. Default is False.
+  --msa_server_url TEXT        MSA server url. Used only if --use_msa_server
+                               is set.
+  --msa_pairing_strategy TEXT  Pairing strategy to use. Used only if
+                               --use_msa_server is set. Options are 'greedy'
+                               and 'complete'
+  --help                       Show this message and exit.
+
 ```
 
-For you trouble you will get the following structure in your home folder. Of course you can influence where the output files get written but for simplicity jsut accept the defaults. 
+So if you are in the folder resulting from the above procedure guide you will be in the "boltz" folder which contains the following files:
 
+```
+$ ls
+LICENSE		docs		pyproject.toml	src
+README.md	examples	scripts		tests
+```
