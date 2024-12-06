@@ -250,10 +250,16 @@ Executive: RMSD =    1.261 (2727 to 2727 atoms)
 
 # Hap Proteins
 
-In progress
+In progress. These are the Fab9_H1 and Fab20_H5 proteins I got from the Ortlund lab
 
 # Single Sequence Mode
 
+In progress. This is the scenario where you have a single amino acid sequence and want to predict possible structure for it
+
 # Partial Alignments
 
-# Doing your own aligments locally
+In progress. How to take a prediction from a single sequence prediction and compare it to a similar structure.
+
+# Doing your own alignments locally
+
+In progress.
