@@ -19,6 +19,22 @@ One of the main goals of Boltz-1 as well as Alphafold and Chai-1 is to predict a
 By default no effort is made to perform any alignment. Once the run is complete it will create a results folder (whose name you can influence at run time) that will contain a prediction folder among other things. There will be a .cif (or a PDB if you specify that output type) as well as a confidence file that presents key metrics. These will tell you how well you did.
 
 
-# Control Case
+# Getting Started
 
-The default github project provides a number of examples which you can run to verify the installation. Note that you can refer to the [installation instructions](https://github.com/jwohlwend/boltz). 
+The default github project provides a number of examples which you can run to verify the installation. Note that you can refer to the [installation instructions](https://github.com/jwohlwend/boltz). It involves setting up a conda environment using Python 3.9 after which you can activate it and then do the installation via pip. Here is an example of how to do that. Note that you can install Boltz-1 on a non-GPU machine. It will run on a CPU but I didn't bother testing that.
+
+
+```
+# Create a conda environment
+$ conda create --name boltz python=3.9
+$ conda activate boltz
+
+# Get the software
+$ git clone https://github.com/jwohlwend/boltz.git
+$ cd boltz; pip install -e .
+
+$ boltz predict examples/ligand.fasta
+```
+
+For you trouble you will get the following structure in your home folder. Of course you can influence where the output files get written but for simplicity jsut accept the defaults. 
+
