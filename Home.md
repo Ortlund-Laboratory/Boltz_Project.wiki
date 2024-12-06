@@ -133,7 +133,12 @@ $ cat examples/prot.fasta
 QLEDSEVEAVAKGLEEMYANGVTEDNFKNYVKNNFAQQEISSVEEELNVNISDSCVANKIKDEFFAMISISAIVKAAQKKAWKELAVTVLRFAKANGLKTNAIIVAGQLALWAVQCG%              
 ```
 
-Aha! So we see that this looks very much like a typical FASTA file. Notice that the nomenclature here starts with a single letter though as far as I know, a more descriptive label could be used. 
+```
+>CHAIN_ID|ENTITY_TYPE|MSA_PATH
+SEQUENCE
+```
+
+Aha! So we see that this looks very much like a typical FASTA file. Notice that the nomenclature here starts with a single letter typically for a chain ID.
 
 The rest of the first line has a field separator "|". Note that there is a specifier for the location of an alignment file in the a3m format. In my view this is a hint that you should probably be using alignments. More on this later. Let's just run the example. 
 
@@ -191,11 +196,11 @@ $ cat boltz_results_prot/predictions/prot/confidence_prot_model_0.json
 }
 ```
 
-You can tell from this prediction that the confidence is okay but not necessarily great. Still, the next step would be to compare the output structure file "prot_model_0.pdb" against a known structure to see how well it might align. 
+You can tell from this prediction that the confidence is okay (~0.78) but not necessarily great. The next step would be to compare the output structure file "prot_model_0.pdb" against a known structure to see how well it might align. 
 
 # A Control Case
 
-To that end let's look at a control case by using a known protein called [7wj3](https://www.rcsb.org/structure/7WJ3) 
+Let's look at a control case by using a known protein called [7wj3](https://www.rcsb.org/structure/7WJ3) 
 
 ![screenshot_799](https://github.com/user-attachments/assets/197e06f0-9f55-4255-8c5e-6c663aea2781)
 
@@ -437,7 +442,7 @@ align 7wj3, 7wj3_oneseq_no_msa_model_0
 
 # Hap Proteins
 
-In progress. These are the Fab9_H1 and Fab20_H5 proteins I got from the Ortlund lab
+In progress. These are the Fab9_H1 and Fab20_H5 proteins I got from the Ortlund lab. 
 
 
 # Partial Alignments
