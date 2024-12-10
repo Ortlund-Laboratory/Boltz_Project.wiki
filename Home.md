@@ -550,7 +550,91 @@ SSELTQDPAVSVALGQTVRMTCQGDSLRRYYASWYQQKPGQAPVVVMYGKHNRPSGIPDRFSGSSSGNTASLTITGAQAE
 QVTLRESGPALVKPTQTLTLTCTFSGFSLSTSGMCVSWIRQPPGKALEWLALVDWDGEEYYRTSLKTRLTISKDTSKNQVVLTMTNMDPVDTATYYCVRSYYDNSASYYFDFWGQGTLVTVSS
 ```
 
+Now run this prediction. This will take a while because it will engage the MSA server for each sequence.
 
+```
+boltz predict examples/fab9_H1_full.fasta --output_format="pdb" --override --use_msa_server --out_dir=~/results/fab9_H1_full
+```
+
+```
+more ~/results/fab9_H1_full/boltz_results_fab9_H1_full/predictions/fab9_H1_full/confidence_fab9_H1_full_model_0.json 
+{
+    "confidence_score": 0.7446733713150024,
+    "ptm": 0.5502250790596008,
+    "iptm": 0.4536948502063751,
+    "ligand_iptm": 0.0,
+    "protein_iptm": 0.4536948502063751,
+    "complex_plddt": 0.8174179792404175,
+    "complex_iplddt": 0.829441249370575,
+    "complex_pde": 1.7866802215576172,
+    "complex_ipde": 15.994755744934082,
+    "chains_ptm": {
+        "0": 0.7623424530029297,
+        "1": 0.8326964378356934,
+        "2": 0.8272334933280945,
+        "3": 0.9317331910133362,
+        "4": 0.9911593198776245,
+        "5": 0.9919071793556213
+    },
+    "pair_chains_iptm": {
+        "0": {
+            "0": 0.7623424530029297,
+            "1": 0.40000274777412415,
+            "2": 0.3825724422931671,
+            "3": 0.14204226434230804,
+            "4": 0.3250024914741516,
+            "5": 0.3329189121723175
+        },
+        "1": {
+            "0": 0.45984068512916565,
+            "1": 0.8326964378356934,
+            "2": 0.7946140170097351,
+            "3": 0.30881181359291077,
+            "4": 0.27752724289894104,
+            "5": 0.36911603808403015
+        },
+        "2": {
+            "0": 0.4295606315135956,
+            "1": 0.7616667151451111,
+            "2": 0.8272334933280945,
+            "3": 0.3125621974468231,
+            "4": 0.3487243950366974,
+            "5": 0.2942517101764679
+        },
+        "3": {
+            "0": 0.1435062140226364,
+            "1": 0.35389217734336853,
+            "2": 0.3656890094280243,
+            "3": 0.9317331910133362,
+            "4": 0.3892790675163269,
+            "5": 0.36735638976097107
+        },
+        "4": {
+            "0": 0.43488988280296326,
+            "1": 0.2903176248073578,
+            "2": 0.41131532192230225,
+            "3": 0.36211395263671875,
+            "4": 0.9911593198776245,
+            "5": 0.6746476292610168
+        },
+        "5": {
+            "0": 0.4340364634990692,
+            "1": 0.4321899116039276,
+            "2": 0.3069722652435303,
+            "3": 0.35053277015686035,
+            "4": 0.6693217158317566,
+            "5": 0.9919071793556213
+        }
+    }
+}
+
+```
+
+```
+pymol -c -q -d "load Whole_complex_Model.pdb, ref; load fab9_H1_full_model_0.pdb, mov; align mov, ref; rms_cur mov, ref" 
+Executive: RMSD =   36.535 (7803 to 7803 atoms)
+
+```
 
 # Partial Alignments
 
