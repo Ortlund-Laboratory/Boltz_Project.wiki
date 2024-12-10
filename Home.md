@@ -501,13 +501,15 @@ Here is the confidence file results
 
 ```
 
+So the supplied PDB is called "interface_Model.pdb" and the generated model is called fab20_H5_model_0.pdb. Loading them into Pymol and aligning them yields a computed RMSD =  1.114 (858 to 858 atoms). So while the confidence metrics aren't good the RMSD isn't bad.
+
 
 # Partial Alignments
 
-In progress. How to take a prediction from a single sequence prediction and compare it to a similar structure.
+In progress. How to take a prediction from a single sequence prediction and build it up to a confidently rated structure.
 
 # Doing your own alignments locally
 
 In progress. So Boltz-1 can take your sequences and create MSAs / a3m for you by using an online **mmseqs2** server. This is very convenient though it does not necessarily guarantee a great results. It's probably better than what you would get if you don't use ANY alignment. 
 
-It is possible to install mmseqs2 along with a number of databases to create alignments which can be referred to on your local machine. The advantage here is that you can get a more comprehensive alignment (I think) that would improve your prediction. The tradeoff is that you will need to host the alignment pipeline and make sure the translation over to a3m happens in a way that is palatable to Boltz-1. 
+It is possible to install mmseqs2 locally along with a number of databases to create alignments which can be referred to on your local machine. The advantage here is that you can get a more comprehensive alignment (I think) that would improve your prediction. The tradeoff is that you will need to host the alignment pipeline and make sure the translation over to a3m happens in a way that is palatable to Boltz-1. 
