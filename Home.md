@@ -504,6 +504,9 @@ Here is the confidence file results
 So the supplied PDB is called "interface_Model.pdb" and the generated model is called fab20_H5_model_0.pdb. Loading them into Pymol and aligning them yields a computed RMSD =  1.114 (858 to 858 atoms). So while the confidence metrics aren't good the RMSD isn't bad.
 
 
+![screenshot_824](https://github.com/user-attachments/assets/66080454-6d75-47c1-b33b-81da2a53d4f9)
+
+
 # Partial Alignments
 
 In progress. How to take a prediction from a single sequence prediction and build it up to a confidently rated structure.
