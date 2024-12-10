@@ -239,7 +239,7 @@ boltz predict examples/7wj3.fasta --output_format="pdb" --use_msa_server
 And after it finishes, please check out the resulting confidence scores which are in a file named 
 
 ```
-boltz_results_7wj3_oneseq/predictions/7wj3_oneseq/confidence_7wj3_oneseq_model_0.json
+boltz_results_7wj3/predictions/7wj3/confidence_7wj3_model_0.json
 ```
 
 Note that by convention the botlz results file will embed the name of the fasta file. If we look at the confidence file we see that we have a very high confidence result.
@@ -284,7 +284,7 @@ $ cat confidence_7wj3_model_0.json
 The next step would be to align the [known 7wj3 PDB structure file](https://files.rcsb.org/view/7WJ3.pdb) to the predicted structure and look at the RMSD value. The predicted structure will be located at:
 
 ```
-boltz_results_7wj3_oneseq/predictions/7wj3_oneseq/7wj3_oneseq_model_0.pdb
+boltz_results_7wj3/predictions/7wj3/7wj3_model_0.pdb
 ```
 
 You can use something like PyMol to load the two structures and align them which is what I have done here. The computed RMSD is quite impressive. There should be little surprise here since we used all the sequences associated with the 7wj3 protein. 
