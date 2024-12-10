@@ -442,7 +442,64 @@ align 7wj3, 7wj3_oneseq_no_msa_model_0
 
 # Hap Proteins
 
-In progress. These are the Fab9_H1 and Fab20_H5 proteins I got from the Ortlund lab. 
+In progress. These are the Fab9_H1 and Fab20_H5 proteins I got from the Ortlund lab. Let's start out with the following. We'll call it *fab20_H5.fasta *.
+
+```
+>A|protein
+VQLQESGPGLVKPPGTLSLTCAVSGDSISSSNWWSWVRQPPGKGLEWIGEIYHSGSTNYNPSLKSRVTISVDKSKNQFSLKLSSVTAADTAVYYCARDSRLYCSGGSCYQKTPNFDSWG
+>B|protein
+SDIQMTQSPSSLSASVGDRVTITCRASQSISS
+YLNWYQQKPGKAPKLLIYAASSLQSGVPSRFSGSGSGTDFTLTISSLQPE
+DFATYYCQQSYSTRPITFGQGTRLEIK
+>C|protein
+DILEKTHNGKLCDLNGVKPLILKDCSVAGWLLGNPMCDEFIRVPEWSYIVERANPANDLCYPGSLNDYEELKHMLSRINHFEKIQYAYKIVKKGDSTIMKSGVEYGHCNTKCQTPVGAINSSMPFHNIHPLTIGECPKYVKSNKLVF
+```
+
+There is an associated structure with it so we can compare against the generated PDB file from the model.
+
+```
+boltz predict examples/fab20_H5.fasta --output_format="pdb" --override --use_msa_server --out_dir=~/results/fab20_full_result
+
+```
+
+Here is the confidence file results
+
+```
+{
+    "confidence_score": 0.7809105515480042,
+    "ptm": 0.640510082244873,
+    "iptm": 0.5003253817558289,
+    "ligand_iptm": 0.0,
+    "protein_iptm": 0.5003253817558289,
+    "complex_plddt": 0.8510568141937256,
+    "complex_iplddt": 0.742305338382721,
+    "complex_pde": 1.023943543434143,
+    "complex_ipde": 8.814315795898438,
+    "chains_ptm": {
+        "0": 0.9496440887451172,
+        "1": 0.9832311272621155,
+        "2": 0.9269335269927979
+    },
+    "pair_chains_iptm": {
+        "0": {
+            "0": 0.9496440887451172,
+            "1": 0.9240279793739319,
+            "2": 0.09610895067453384
+        },
+        "1": {
+            "0": 0.9547415971755981,
+            "1": 0.9832311272621155,
+            "2": 0.09093964099884033
+        },
+        "2": {
+            "0": 0.159917950630188,
+            "1": 0.16285595297813416,
+            "2": 0.9269335269927979
+        }
+    }
+}
+
+```
 
 
 # Partial Alignments
