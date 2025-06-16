@@ -673,4 +673,6 @@ Version: 2.1.1
 (boltz) (yourid) $ boltz predict examples/affinity.yaml --use_msa_server
 ```
 
-Depending on where you run this you will see various messages about dependencies and libraries being present (or not). As long as you don't get error messages then let it rip. In terms of analyzing information look at the above information for Boltz-1. Obviously if you are learnign things about Boltz-2 and wish to share them then this is the place to do it so feel free to edit the Wiki.
+Depending on where you run this you will see various messages about dependencies and libraries being present (or not). As long as you don't get error messages then let it rip. In terms of analyzing information look at the above information for Boltz-1. Obviously if you are learning things about Boltz-2 and wish to share them then this is the place to do it so feel free to edit the Wiki.
+
+The above example will dump results into ~/boltz/boltz_results_affinity Of course you can use arguments to redirect output to specific folders as you prefer.
