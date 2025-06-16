@@ -648,7 +648,7 @@ It is possible to install mmseqs2 locally along with a number of databases to cr
 
 # Boltz-2
 
-Boltz-2 was provided as an update with various features over Boltz-1 - Please go to the [home page](https://boltz.bio/boltz2) for the project to see what those are. I think [this blog](https://www.rowansci.com/blog/boltz2-faq) also has information on improvements and optimizations. For now I'm simply updating this Wiki to show how I installed it. This isn't the only way to do it but I got it to work on enterprise1 using the following approach.
+Boltz-2 was provided as an update with various features over Boltz-1 - Please go to the [home page](https://boltz.bio/boltz2) for the project to see what those are. I think [this blog](https://www.rowansci.com/blog/boltz2-faq) also has information on improvements and optimizations. For now I'm simply updating this Wiki to show how I installed it. This isn't the only way to do it but I got it to work using the following approach. Note that this example relates specifically to Affinity Binding and is one supplied in the github source for the Boltz project. Boltz can provide other capabilities (see above).
 
 ```
 # Create a conda environment
