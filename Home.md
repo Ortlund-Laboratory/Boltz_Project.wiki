@@ -656,21 +656,21 @@ Boltz-2 was provided as an update with various features over Boltz-1 - Please go
 $ conda create --name boltz2 python=3.12
 $ conda activate boltz
 
-(boltz) (yourid) $ pip install boltz
+(boltz2) (yourid) $ pip install boltz
 
-(boltz) (yourid) $ pip show boltz
+(boltz2) (yourid) $ pip show boltz
 Name: boltz
 Version: 2.1.1
 
 # Clone the github to get the example files
 
-(boltz) (yourid) $ git clone https://github.com/jwohlwend/boltz.git
+(boltz2) (yourid) $ git clone https://github.com/jwohlwend/boltz.git
 
 # See the various options
 
-(boltz) (yourid) $ cd boltz
+(boltz2) (yourid) $ cd boltz
 
-(boltz) (yourid) $ boltz predict examples/affinity.yaml --use_msa_server
+(boltz2) (yourid) $ boltz predict examples/affinity.yaml --use_msa_server
 ```
 
 Depending on where you run this you will see various messages about dependencies and libraries being present (or not). As long as you don't get error messages then let it rip. In terms of analyzing information look at the above information for Boltz-1. Obviously if you are learning things about Boltz-2 and wish to share them then this is the place to do it so feel free to edit the Wiki.
