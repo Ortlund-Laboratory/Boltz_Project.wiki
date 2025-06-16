@@ -656,18 +656,21 @@ Boltz-2 was provided as an update with various features over Boltz-1 - Please go
 $ conda create --name boltz2 python=3.12
 $ conda activate boltz
 
-# Get the software
+(boltz) (yourid) $ pip install boltz
 
-$ git clone https://github.com/jwohlwend/boltz.git
-$ cd boltz; pip install -e .
+(boltz) (yourid) $ pip show boltz
+Name: boltz
+Version: 2.1.1
+
+# Clone the github to get the example files
+
+(boltz) (yourid) $ git clone https://github.com/jwohlwend/boltz.git
 
 # See the various options
 
-$ boltz predict --help
+(boltz) (yourid) $ cd boltz
 
-Usage: boltz predict [OPTIONS] DATA
-
-  Run predictions with Boltz-2
+(boltz) (yourid) $ boltz predict affinity.yaml --use_msa_server
 ```
 
 
