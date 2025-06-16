@@ -645,3 +645,7 @@ In progress. How to take a prediction from a single sequence prediction and buil
 In progress. So Boltz-1 can take your sequences and create MSAs / a3m for you by using an online **mmseqs2** server. This is very convenient though it does not necessarily guarantee a great results. It's probably better than what you would get if you don't use ANY alignment. 
 
 It is possible to install mmseqs2 locally along with a number of databases to create alignments which can be referred to on your local machine. The advantage here is that you can get a more comprehensive alignment (I think) that would improve your prediction. The tradeoff is that you will need to host the alignment pipeline and make sure the translation over to a3m happens in a way that is palatable to Boltz-1. 
+
+# Boltz-2
+
+
