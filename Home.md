@@ -648,4 +648,8 @@ It is possible to install mmseqs2 locally along with a number of databases to cr
 
 # Boltz-2
 
+Boltz-2 was provided as an update with various features over Boltz-1 - Please go to the [home page](https://boltz.bio/boltz2) for the project to see what those are. For now I'm simply updating this Wiki to show how I installed it. This isn't the only way to do it but I got it to work on enterprise1 using the following approach.
+
+
+
 
