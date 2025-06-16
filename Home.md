@@ -653,7 +653,7 @@ Boltz-2 was provided as an update with various features over Boltz-1 - Please go
 ```
 # Create a conda environment
 
-$ conda create --name boltz python=3.12
+$ conda create --name boltz2 python=3.12
 $ conda activate boltz
 
 # Get the software
