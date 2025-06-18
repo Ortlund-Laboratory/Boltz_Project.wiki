@@ -656,7 +656,7 @@ Boltz-2 was provided as an update with various features over Boltz-1 - Please go
 $ conda create --name boltz2 python=3.12
 $ conda activate boltz2
 
-(boltz2) (yourid) $ pip install boltz
+(boltz2) (yourid) $ pip install boltz -U
 
 (boltz2) (yourid) $ pip show boltz
 Name: boltz
